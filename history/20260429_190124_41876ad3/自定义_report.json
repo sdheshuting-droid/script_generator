@@ -1,0 +1,131 @@
+{
+  "version": {
+    "title": "自定义｜崩溃+租房党+宿舍清洁",
+    "audience": "租房党",
+    "scene": "宿舍清洁",
+    "emotion": "崩溃",
+    "hook": "我赌你不知道蒸汽清洁机有这些猫腻",
+    "isCustom": true
+  },
+  "validation": {
+    "passed": false,
+    "score": 50,
+    "issues": [
+      {
+        "type": "key_sentences",
+        "severity": "error",
+        "message": "关键句式检查: 保留2/10，丢失8个",
+        "detail": {
+          "passed": false,
+          "total_checked": 10,
+          "preserved_count": 2,
+          "missing_count": 8,
+          "missing_sentences": [
+            "开篇反问是否为同款的",
+            "「你的+竞品使用痛点",
+            "「我们+产品对应优势",
+            "「你的+操作类使用痛",
+            "「我们+对应操作痛点"
+          ],
+          "message": "关键句式检查: 保留2/10，丢失8个"
+        }
+      }
+    ],
+    "warnings": [
+      {
+        "type": "paragraph_order",
+        "severity": "warning",
+        "message": "段落顺序检查: 发现问题: 开头可能缺少钩子特征",
+        "detail": {
+          "passed": false,
+          "first_type": "hook",
+          "last_type": "promotion|cta",
+          "issues": [
+            "开头可能缺少钩子特征"
+          ],
+          "message": "段落顺序检查: 发现问题: 开头可能缺少钩子特征"
+        }
+      }
+    ],
+    "checks": {
+      "paragraph_count": {
+        "passed": true,
+        "original_count": 10,
+        "generated_count": 14,
+        "acceptable_range": "7-13",
+        "message": "段落数量检查: 原始10段，生成约14段"
+      },
+      "key_sentences": {
+        "passed": false,
+        "total_checked": 10,
+        "preserved_count": 2,
+        "missing_count": 8,
+        "missing_sentences": [
+          "开篇反问是否为同款的",
+          "「你的+竞品使用痛点",
+          "「我们+产品对应优势",
+          "「你的+操作类使用痛",
+          "「我们+对应操作痛点"
+        ],
+        "message": "关键句式检查: 保留2/10，丢失8个"
+      },
+      "paragraph_order": {
+        "passed": false,
+        "first_type": "hook",
+        "last_type": "promotion|cta",
+        "issues": [
+          "开头可能缺少钩子特征"
+        ],
+        "message": "段落顺序检查: 发现问题: 开头可能缺少钩子特征"
+      },
+      "hook_position": {
+        "passed": true,
+        "has_time_reference": false,
+        "has_question": true,
+        "has_exclamation": false,
+        "hook_features_count": 1,
+        "message": "钩子位置检查: 有钩子特征"
+      },
+      "cta_completeness": {
+        "passed": true,
+        "found_cta_count": 3,
+        "found_ctas": [
+          "点击",
+          "赶紧",
+          "进"
+        ],
+        "message": "CTA完整性检查: 发现3个CTA关键词"
+      },
+      "product_info": {
+        "passed": true,
+        "has_product_reference": true,
+        "message": "产品信息检查: 正常"
+      }
+    }
+  },
+  "compliance": {
+    "passed": true,
+    "violations": [],
+    "summary": {
+      "total_violations": 0,
+      "categories": {}
+    }
+  },
+  "hook_score": {
+    "hook": "我赌你不知道蒸汽清洁机有这些猫腻",
+    "audience": "租房党",
+    "scene": "宿舍清洁",
+    "emotion": "崩溃",
+    "scores": {
+      "impact": 7,
+      "audience_match": 4,
+      "scene_match": 4
+    },
+    "total_score": 5.2,
+    "feedback": "钩子用打赌+揭秘的句式有一定好奇心吸引力，但未绑定租房党专属痛点，也没呼应当下宿舍清洁崩溃的场景，精准度不足，流失率较高。",
+    "suggested_improvement": "可叠加人群和场景痛点优化，例如改为「租房党擦宿舍擦到崩溃？我赌你不知道蒸汽清洁机居然藏着这么多猫腻！」，既戳中当下情绪，也精准圈定目标人群。",
+    "timestamp": "2026-04-29 19:01:22",
+    "user_likes": 0,
+    "user_dislikes": 0
+  }
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "hook": "我赌你不知道蒸汽清洁机有这些猫腻",
+    "audience": "租房党",
+    "scene": "宿舍清洁",
+    "emotion": "崩溃",
+    "scores": {
+      "impact": 7,
+      "audience_match": 4,
+      "scene_match": 4
+    },
+    "total_score": 5.2,
+    "feedback": "钩子用打赌+揭秘的句式有一定好奇心吸引力，但未绑定租房党专属痛点，也没呼应当下宿舍清洁崩溃的场景，精准度不足，流失率较高。",
+    "suggested_improvement": "可叠加人群和场景痛点优化，例如改为「租房党擦宿舍擦到崩溃？我赌你不知道蒸汽清洁机居然藏着这么多猫腻！」，既戳中当下情绪，也精准圈定目标人群。",
+    "timestamp": "2026-04-29 19:01:22",
+    "user_likes": 0,
+    "user_dislikes": 0
+  }
+]

@@ -1,0 +1,962 @@
+{% extends "base.html" %}
+
+{% block title %}生成脚本 - 短视频脚本生成器{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- 步骤指示器 -->
+    <div class="steps-indicator">
+        <div class="step-item active" data-step="1">
+            <div class="step-icon">1</div>
+            <div class="step-label">选择产品</div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-item" data-step="2">
+            <div class="step-icon">2</div>
+            <div class="step-label">输入文案</div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-item" data-step="3">
+            <div class="step-icon">3</div>
+            <div class="step-label">生成方向</div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-item" data-step="4">
+            <div class="step-icon">4</div>
+            <div class="step-label">生成脚本</div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-item" data-step="5">
+            <div class="step-icon">5</div>
+            <div class="step-label">查看结果</div>
+        </div>
+    </div>
+
+    <!-- Step 1: 选择产品 -->
+    <div class="step-section active" id="step-1">
+        <div class="card">
+            <h2 class="card-title">📦 选择产品</h2>
+            <div class="form-group">
+                <label class="form-label">选择要生成脚本的产品</label>
+                <select class="form-select" id="product-select">
+                    <option value="">-- 请选择产品 --</option>
+                    {% for product in products %}
+                    <option value="{{ product.id }}" {% if selected_product and selected_product.id == product.id %}selected{% endif %}>
+                        {{ product.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="flex flex-between mt-3">
+                <div></div>
+                <button class="btn btn-primary" id="btn-next-1" disabled>下一步：输入文案 →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step 2: 输入原始文案 -->
+    <div class="step-section" id="step-2">
+        <div class="card">
+            <h2 class="card-title">📝 输入原始文案</h2>
+            
+            <div class="form-group">
+                <div class="flex flex-between mb-2">
+                    <label class="form-label">原始文案（口播脚本）</label>
+                    <button class="btn btn-secondary btn-sm" id="btn-use-default">使用默认文案</button>
+                </div>
+                <textarea class="form-textarea" id="original-script" 
+                    placeholder="在这里粘贴原始文案...">{{ default_script }}</textarea>
+                <div class="form-hint">支持粘贴完整的短视频口播文案，系统会自动分析文案结构</div>
+            </div>
+            
+            <!-- 双路径选择 -->
+            <div class="path-selection mt-3" id="path-selection">
+                <h3 class="mb-2">🎯 选择生成方式</h3>
+                <div class="path-buttons">
+                    <button class="btn btn-primary path-btn" id="btn-path-ai" data-path="ai">
+                        <span class="path-icon">✨</span>
+                        <span class="path-title">AI推荐方向</span>
+                        <span class="path-desc">AI生成10个方向供选择</span>
+                    </button>
+                    <button class="btn btn-warning path-btn" id="btn-path-direct" data-path="direct">
+                        <span class="path-icon">🎯</span>
+                        <span class="path-title">直接自定义</span>
+                        <span class="path-desc">跳过方向生成，直接填写方向</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 直接自定义输入框 -->
+            <div class="direct-custom-section mt-3" id="direct-custom-section" style="display: none;">
+                <h3 class="mb-2">🎯 直接自定义方向（无需AI生成）</h3>
+                <div class="direct-custom-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">人群 <span class="required">*</span></label>
+                            <input type="text" class="form-input" id="direct-audience" placeholder="如：精致妈妈">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">场景 <span class="required">*</span></label>
+                            <input type="text" class="form-input" id="direct-scene" placeholder="如：厨房重油污清洁">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">情绪 <span class="required">*</span></label>
+                            <input type="text" class="form-input" id="direct-emotion" placeholder="如：焦虑">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">钩子（前3秒吸引点）<span class="required">*</span></label>
+                        <input type="text" class="form-input" id="direct-hook" placeholder="如：灶台油垢怎么也擦不掉？">
+                    </div>
+                    <button class="btn btn-success" id="btn-add-direct-version">✓ 确认自定义方向</button>
+                </div>
+                
+                <!-- 已添加的直接自定义版本列表 -->
+                <div id="direct-versions-list" class="mt-3"></div>
+            </div>
+            
+            <div class="flex flex-between mt-3">
+                <button class="btn btn-secondary" id="btn-prev-2">← 上一步</button>
+                <button class="btn btn-primary" id="btn-next-2-ai" disabled>下一步：AI生成方向 →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step 3: 生成版本方向（AI路径） -->
+    <div class="step-section" id="step-3">
+        <div class="card">
+            <h2 class="card-title">🎯 生成版本方向</h2>
+            <p class="card-desc">AI将根据原始文案和选中的产品，生成10个不同的人群/场景/情绪组合</p>
+            
+            <button class="btn btn-primary btn-lg mb-3" id="btn-generate-versions">
+                ✨ 点击生成10个版本方向
+            </button>
+            
+            <div id="versions-loading" class="loading-state" style="display: none;">
+                <div class="loading"></div>
+                <span>正在生成版本方向...</span>
+            </div>
+            
+            <div id="versions-container" class="versions-grid" style="display: none;">
+                <div class="versions-header">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="select-all-versions">
+                        <span>全选</span>
+                    </label>
+                    <span class="selected-count">已选择: <strong id="selected-count">0</strong> 个版本</span>
+                </div>
+                <div class="versions-list" id="versions-list"></div>
+            </div>
+            
+            <!-- 自定义版本 -->
+            <div class="custom-version-section mt-3" id="custom-version-section" style="display: none;">
+                <h3 class="mb-2">➕ 添加自定义版本</h3>
+                <div class="custom-version-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">人群</label>
+                            <input type="text" class="form-input" id="custom-audience" placeholder="如：精致妈妈">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">场景</label>
+                            <input type="text" class="form-input" id="custom-scene" placeholder="如：厨房重油污清洁">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">情绪</label>
+                            <input type="text" class="form-input" id="custom-emotion" placeholder="如：焦虑">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">钩子（前3秒吸引点）</label>
+                        <input type="text" class="form-input" id="custom-hook" placeholder="如：灶台油垢怎么也擦不掉？">
+                    </div>
+                    <button class="btn btn-secondary" id="btn-add-custom-version">添加自定义版本</button>
+                </div>
+            </div>
+            
+            <!-- 活动模板选择 -->
+            <div class="activity-select mt-3" id="activity-select" style="display: none;">
+                <h3 class="mb-2">🎁 选择活动模板</h3>
+                <div class="form-group">
+                    <select class="form-select" id="activity-key">
+                        {% for key, template in activity_templates.items() %}
+                        <option value="{{ key }}">{{ template.name }} - {{ template.description }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            
+            <div class="flex flex-between mt-3">
+                <button class="btn btn-secondary" id="btn-prev-3">← 上一步</button>
+                <button class="btn btn-success" id="btn-start-generate" disabled>
+                    🚀 开始生成脚本
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step 4: 生成中 -->
+    <div class="step-section" id="step-4">
+        <div class="card">
+            <h2 class="card-title">⏳ 正在生成脚本...</h2>
+            
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="progress-text">
+                    <span id="progress-current">0</span> / <span id="progress-total">0</span>
+                </div>
+            </div>
+            
+            <div class="generating-status" id="generating-status">
+                <div class="loading"></div>
+                <span>正在生成中，请稍候...</span>
+                <p class="mt-2 text-muted">生成脚本可能需要1-3分钟，请不要关闭页面</p>
+            </div>
+            
+            <div class="generation-log" id="generation-log"></div>
+        </div>
+    </div>
+
+    <!-- Step 5: 结果展示 -->
+    <div class="step-section" id="step-5">
+        <div class="card">
+            <div class="flex flex-between mb-3">
+                <h2 class="card-title" style="border: none; margin: 0; padding: 0;">✅ 生成完成</h2>
+                <div class="flex gap-1">
+                    <a href="/hooks" class="btn btn-secondary btn-sm" target="_blank">📚 钩子库</a>
+                    <button class="btn btn-secondary btn-sm" id="btn-download-all">📥 下载全部</button>
+                    <button class="btn btn-secondary btn-sm" id="btn-new-generation">🆕 新建生成</button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="results-container"></div>
+    </div>
+</div>
+
+<!-- Toast 通知 -->
+<div class="toast-container" id="toast-container"></div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // 状态管理
+    let state = {
+        productId: '{{ selected_product.id if selected_product else "" }}',
+        originalScript: '',
+        versions: [],
+        selectedVersions: [],
+        customVersions: [],
+        directVersions: [],  // 直接自定义的版本
+        currentPath: null,   // 'ai' 或 'direct'
+        taskId: null,
+        runId: null
+    };
+
+    // DOM 元素
+    const elements = {
+        productSelect: document.getElementById('product-select'),
+        originalScript: document.getElementById('original-script'),
+        btnNext1: document.getElementById('btn-next-1'),
+        btnPrev2: document.getElementById('btn-prev-2'),
+        btnNext2AI: document.getElementById('btn-next-2-ai'),
+        btnUseDefault: document.getElementById('btn-use-default'),
+        btnGenerateVersions: document.getElementById('btn-generate-versions'),
+        versionsLoading: document.getElementById('versions-loading'),
+        versionsContainer: document.getElementById('versions-container'),
+        versionsList: document.getElementById('versions-list'),
+        selectAllVersions: document.getElementById('select-all-versions'),
+        selectedCount: document.getElementById('selected-count'),
+        btnPrev3: document.getElementById('btn-prev-3'),
+        btnStartGenerate: document.getElementById('btn-start-generate'),
+        customVersionSection: document.getElementById('custom-version-section'),
+        activitySelect: document.getElementById('activity-select'),
+        progressFill: document.getElementById('progress-fill'),
+        progressCurrent: document.getElementById('progress-current'),
+        progressTotal: document.getElementById('progress-total'),
+        generatingStatus: document.getElementById('generating-status'),
+        generationLog: document.getElementById('generation-log'),
+        resultsContainer: document.getElementById('results-container'),
+        btnDownloadAll: document.getElementById('btn-download-all'),
+        btnNewGeneration: document.getElementById('btn-new-generation'),
+        // 直接自定义相关
+        pathSelection: document.getElementById('path-selection'),
+        btnPathAI: document.getElementById('btn-path-ai'),
+        btnPathDirect: document.getElementById('btn-path-direct'),
+        directCustomSection: document.getElementById('direct-custom-section'),
+        directVersionsList: document.getElementById('direct-versions-list'),
+        btnAddDirectVersion: document.getElementById('btn-add-direct-version')
+    };
+
+    // 步骤切换
+    function goToStep(step) {
+        document.querySelectorAll('.step-section').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.step-item').forEach(el => el.classList.remove('active'));
+        
+        document.getElementById(`step-${step}`).classList.add('active');
+        
+        let currentStep = 1;
+        document.querySelectorAll('.step-item').forEach((el, idx) => {
+            if (idx + 1 <= step) {
+                el.classList.add('active');
+                currentStep = idx + 1;
+            }
+        });
+    }
+
+    // 初始化
+    if (state.productId) {
+        elements.btnNext1.disabled = false;
+        goToStep(1);
+    }
+
+    // 事件绑定
+    elements.productSelect.addEventListener('change', function() {
+        state.productId = this.value;
+        elements.btnNext1.disabled = !this.value;
+    });
+
+    elements.btnNext1.addEventListener('click', () => goToStep(2));
+    elements.btnPrev2.addEventListener('click', () => goToStep(1));
+
+    // 路径选择
+    elements.btnPathAI.addEventListener('click', function() {
+        state.currentPath = 'ai';
+        elements.btnPathAI.classList.add('active');
+        elements.btnPathDirect.classList.remove('active');
+        elements.directCustomSection.style.display = 'none';
+        elements.btnNext2AI.disabled = false;
+        elements.btnNext2AI.textContent = '下一步：AI生成方向 →';
+        elements.btnNext2AI.onclick = () => goToStep(3);
+    });
+
+    elements.btnPathDirect.addEventListener('click', function() {
+        state.currentPath = 'direct';
+        elements.btnPathAI.classList.remove('active');
+        elements.btnPathDirect.classList.add('active');
+        elements.directCustomSection.style.display = 'block';
+        elements.btnNext2AI.disabled = true;
+        elements.btnNext2AI.textContent = '请先添加自定义方向 →';
+        elements.btnNext2AI.onclick = () => {
+            showToast('请先添加至少一个自定义方向', 'warning');
+        };
+    });
+
+    // 添加直接自定义版本
+    elements.btnAddDirectVersion.addEventListener('click', function() {
+        const audience = document.getElementById('direct-audience').value.trim();
+        const scene = document.getElementById('direct-scene').value.trim();
+        const emotion = document.getElementById('direct-emotion').value.trim();
+        const hook = document.getElementById('direct-hook').value.trim();
+
+        if (!audience || !scene || !emotion || !hook) {
+            showToast('请填写完整的方向信息（人群、场景、情绪、钩子）', 'error');
+            return;
+        }
+
+        const directVersion = {
+            title: `自定义｜${emotion}+${audience}+${scene}`,
+            audience, scene, emotion, hook,
+            isCustom: true
+        };
+
+        state.directVersions.push(directVersion);
+        renderDirectVersions();
+        
+        // 清空表单
+        document.getElementById('direct-audience').value = '';
+        document.getElementById('direct-scene').value = '';
+        document.getElementById('direct-emotion').value = '';
+        document.getElementById('direct-hook').value = '';
+
+        elements.btnNext2AI.disabled = false;
+        elements.btnNext2AI.textContent = `🚀 开始生成脚本（${state.directVersions.length}个方向）`;
+        elements.btnNext2AI.onclick = () => {
+            state.originalScript = elements.originalScript.value.trim();
+            startDirectGenerate();
+        };
+
+        showToast('已添加自定义方向', 'success');
+    });
+
+    // 渲染直接自定义版本列表
+    function renderDirectVersions() {
+        if (state.directVersions.length === 0) {
+            elements.directVersionsList.innerHTML = '';
+            return;
+        }
+
+        elements.directVersionsList.innerHTML = `
+            <div class="versions-header">
+                <span class="selected-count">已添加: <strong>${state.directVersions.length}</strong> 个方向</span>
+            </div>
+            <div class="versions-list">
+                ${state.directVersions.map((v, i) => `
+                    <div class="version-card direct-version-card" data-index="${i}">
+                        <div class="version-info">
+                            <span class="version-title">${v.title}</span>
+                            <div class="version-details">
+                                <span class="tag">👤 ${v.audience}</span>
+                                <span class="tag">🎬 ${v.scene}</span>
+                                <span class="tag">💭 ${v.emotion}</span>
+                            </div>
+                            <div class="version-hook">
+                                <strong>钩子：</strong>${v.hook}
+                            </div>
+                        </div>
+                        <button class="btn btn-danger btn-sm" onclick="removeDirectVersion(${i})">✕</button>
+                    </div>
+                `).join('')}
+            </div>
+        `;
+    }
+
+    // 移除直接自定义版本
+    window.removeDirectVersion = function(index) {
+        state.directVersions.splice(index, 1);
+        renderDirectVersions();
+        
+        if (state.directVersions.length === 0) {
+            elements.btnNext2AI.disabled = true;
+            elements.btnNext2AI.textContent = '请先添加自定义方向 →';
+        } else {
+            elements.btnNext2AI.textContent = `🚀 开始生成脚本（${state.directVersions.length}个方向）`;
+        }
+    };
+
+    // 直接生成脚本（跳过AI方向生成）
+    function startDirectGenerate() {
+        if (state.directVersions.length === 0) {
+            showToast('请至少添加一个自定义方向', 'error');
+            return;
+        }
+
+        goToStep(4);
+        const activityKey = document.getElementById('activity-key')?.value || '日常';
+        
+        // 使用直接自定义版本
+        state.selectedVersions = [...state.directVersions];
+        elements.progressTotal.textContent = state.selectedVersions.length;
+        
+        fetch('/api/generate-scripts', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                product_id: state.productId,
+                versions: state.selectedVersions,
+                activity_key: activityKey,
+                original_script: state.originalScript
+            })
+        })
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                state.taskId = data.data.task_id;
+                pollTaskStatus();
+            } else {
+                showToast(data.error || '启动失败', 'error');
+                goToStep(2);
+            }
+        })
+        .catch(err => {
+            showToast('请求失败: ' + err.message, 'error');
+            goToStep(2);
+        });
+    }
+
+    elements.btnUseDefault.addEventListener('click', function() {
+        // 从服务器加载默认文案
+        if (state.productId) {
+            fetch(`/api/products/${state.productId}`)
+                .then(r => r.json())
+                .then(data => {
+                    if (data.success && data.data.default_script) {
+                        elements.originalScript.value = data.data.default_script;
+                        showToast('已加载默认文案', 'success');
+                    }
+                });
+        }
+    });
+
+    // 生成版本方向
+    elements.btnGenerateVersions.addEventListener('click', function() {
+        state.originalScript = elements.originalScript.value.trim();
+        
+        if (!state.originalScript) {
+            showToast('请先输入或加载原始文案', 'error');
+            return;
+        }
+
+        this.disabled = true;
+        this.innerHTML = '<div class="loading"></div> 正在生成...';
+        elements.versionsLoading.style.display = 'flex';
+        elements.versionsContainer.style.display = 'none';
+
+        fetch('/api/generate-versions', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                product_id: state.productId,
+                original_script: state.originalScript
+            })
+        })
+        .then(r => r.json())
+        .then(data => {
+            this.disabled = false;
+            this.innerHTML = '✨ 重新生成版本方向';
+            elements.versionsLoading.style.display = 'none';
+
+            if (data.success) {
+                state.versions = data.data;
+                renderVersions(data.data);
+                elements.versionsContainer.style.display = 'block';
+                elements.customVersionSection.style.display = 'block';
+                elements.activitySelect.style.display = 'block';
+                showToast('成功生成 ' + data.data.length + ' 个版本方向', 'success');
+            } else {
+                showToast(data.error || '生成失败', 'error');
+            }
+        })
+        .catch(err => {
+            this.disabled = false;
+            this.innerHTML = '✨ 重新生成版本方向';
+            elements.versionsLoading.style.display = 'none';
+            showToast('请求失败: ' + err.message, 'error');
+        });
+    });
+
+    // 渲染版本列表
+    function renderVersions(versions) {
+        elements.versionsList.innerHTML = versions.map((v, i) => `
+            <div class="version-card" data-index="${i}">
+                <label class="checkbox-label">
+                    <input type="checkbox" class="version-checkbox" data-index="${i}">
+                    <span class="version-title">${v.title}</span>
+                </label>
+                <div class="version-details">
+                    <span class="tag">👤 ${v.audience}</span>
+                    <span class="tag">🎬 ${v.scene}</span>
+                    <span class="tag">💭 ${v.emotion}</span>
+                </div>
+                <div class="version-hook">
+                    <strong>钩子：</strong>${v.hook}
+                </div>
+            </div>
+        `).join('');
+
+        // 绑定选择事件
+        document.querySelectorAll('.version-checkbox').forEach(cb => {
+            cb.addEventListener('change', updateSelectedVersions);
+        });
+    }
+
+    // 全选
+    elements.selectAllVersions.addEventListener('change', function() {
+        document.querySelectorAll('.version-checkbox').forEach(cb => {
+            cb.checked = this.checked;
+        });
+        updateSelectedVersions();
+    });
+
+    // 更新已选版本
+    function updateSelectedVersions() {
+        const checked = document.querySelectorAll('.version-checkbox:checked');
+        state.selectedVersions = Array.from(checked).map(cb => {
+            const idx = parseInt(cb.dataset.index);
+            return { ...state.versions[idx], isCustom: false };
+        });
+        
+        // 合并自定义版本（如果AI路径且有自定义版本）
+        if (state.currentPath === 'ai') {
+            state.selectedVersions = [...state.selectedVersions, ...state.customVersions];
+        }
+        
+        elements.selectedCount.textContent = state.selectedVersions.length;
+        
+        // 如果是AI路径，必须至少选择一个；如果是直接路径，则已选版本在别处管理
+        if (state.currentPath === 'ai') {
+            elements.btnStartGenerate.disabled = state.selectedVersions.length === 0;
+        }
+    }
+
+    // 添加自定义版本（AI路径）
+    document.getElementById('btn-add-custom-version').addEventListener('click', function() {
+        const audience = document.getElementById('custom-audience').value.trim();
+        const scene = document.getElementById('custom-scene').value.trim();
+        const emotion = document.getElementById('custom-emotion').value.trim();
+        const hook = document.getElementById('custom-hook').value.trim();
+
+        if (!audience || !scene || !emotion || !hook) {
+            showToast('请填写完整的自定义版本信息', 'error');
+            return;
+        }
+
+        const customVersion = {
+            title: `自定义｜${emotion}+${audience}+${scene}`,
+            audience, scene, emotion, hook,
+            isCustom: true
+        };
+
+        state.customVersions.push(customVersion);
+        updateSelectedVersions();
+        
+        // 清空表单
+        document.getElementById('custom-audience').value = '';
+        document.getElementById('custom-scene').value = '';
+        document.getElementById('custom-emotion').value = '';
+        document.getElementById('custom-hook').value = '';
+
+        showToast('已添加自定义版本', 'success');
+    });
+
+    // 开始生成脚本
+    elements.btnStartGenerate.addEventListener('click', function() {
+        state.originalScript = elements.originalScript.value.trim();
+        const activityKey = document.getElementById('activity-key').value;
+
+        // 如果没有选择任何版本，提示用户
+        if (state.selectedVersions.length === 0) {
+            showToast('请至少选择一个方向或添加自定义方向', 'warning');
+            return;
+        }
+
+        goToStep(4);
+        elements.progressTotal.textContent = state.selectedVersions.length;
+        
+        fetch('/api/generate-scripts', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                product_id: state.productId,
+                versions: state.selectedVersions,
+                activity_key: activityKey,
+                original_script: state.originalScript
+            })
+        })
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                state.taskId = data.data.task_id;
+                pollTaskStatus();
+            } else {
+                showToast(data.error || '启动失败', 'error');
+                goToStep(3);
+            }
+        })
+        .catch(err => {
+            showToast('请求失败: ' + err.message, 'error');
+            goToStep(3);
+        });
+    });
+
+    // 轮询任务状态
+    function pollTaskStatus() {
+        if (!state.taskId) return;
+
+        fetch(`/api/task/${state.taskId}`)
+            .then(r => r.json())
+            .then(data => {
+                if (data.success) {
+                    const task = data.data;
+                    elements.progressCurrent.textContent = task.current;
+                    elements.progressFill.style.width = task.progress + '%';
+
+                    if (task.status === 'completed') {
+                        state.runId = task.run_id;
+                        loadResults();
+                    } else if (task.status === 'failed') {
+                        showToast('生成失败: ' + task.error, 'error');
+                        goToStep(3);
+                    } else {
+                        setTimeout(pollTaskStatus, 2000);
+                    }
+                }
+            })
+            .catch(err => {
+                setTimeout(pollTaskStatus, 3000);
+            });
+    }
+
+    // 加载结果
+    function loadResults() {
+        fetch(`/api/task/${state.taskId}/results`)
+            .then(r => r.json())
+            .then(data => {
+                if (data.success) {
+                    renderResults(data.data.results);
+                    goToStep(5);
+                    showToast('脚本生成完成！', 'success');
+                }
+            });
+    }
+
+    // 渲染结果
+    function renderResults(results) {
+        let html = '';
+        
+        for (const [title, result] of Object.entries(results)) {
+            const version = result.version || {};
+            const hookScore = result.hook_score || {};
+            const validation = result.validation || {};
+            const compliance = result.compliance || {};
+            
+            // 获取版本唯一标识
+            const versionKey = encodeURIComponent(title);
+            
+            html += `
+                <div class="card result-card" data-version="${versionKey}">
+                    <div class="result-header">
+                        <h3 class="result-title">${title}</h3>
+                        <div class="result-actions">
+                            <button class="btn btn-secondary btn-sm" onclick="copyScript('${versionKey}')">📋 复制</button>
+                            <button class="btn btn-secondary btn-sm" onclick="regenerateVersion('${versionKey}')">🔄 重新生成</button>
+                        </div>
+                    </div>
+                    
+                    <div class="result-meta">
+                        <span class="tag tag-primary">👤 ${version.audience || 'N/A'}</span>
+                        <span class="tag tag-primary">🎬 ${version.scene || 'N/A'}</span>
+                        <span class="tag tag-primary">💭 ${version.emotion || 'N/A'}</span>
+                    </div>
+                    
+                    <div class="result-hook">
+                        <strong>🎣 钩子：</strong>${version.hook || 'N/A'}
+                    </div>
+                    
+                    <!-- 用户评分反馈 -->
+                    <div class="result-feedback">
+                        <span class="feedback-label">对这个钩子评分：</span>
+                        <button class="feedback-btn like-btn" onclick="rateHook('${versionKey}', 2)" title="好用">
+                            👍 <span class="like-count">${hookScore.user_likes || 0}</span>
+                        </button>
+                        <button class="feedback-btn dislike-btn" onclick="rateHook('${versionKey}', 1)" title="不好用">
+                            👎 <span class="dislike-count">${hookScore.user_dislikes || 0}</span>
+                        </button>
+                    </div>
+                    
+                    ${hookScore.total_score !== undefined ? `
+                    <div class="result-score">
+                        <span class="score-label">钩子评分：</span>
+                        <span class="score-value ${hookScore.total_score >= 7 ? 'score-high' : 'score-low'}">${hookScore.total_score}</span>
+                    </div>
+                    ` : ''}
+                    
+                    ${result.status === 'success' ? `
+                    <div class="result-script">
+                        <h4>📜 脚本内容</h4>
+                        <div class="script-content">${result.script.replace(/\n/g, '<br>')}</div>
+                    </div>
+                    
+                    <div class="result-checks">
+                        <div class="check-item ${validation.passed ? 'check-pass' : 'check-fail'}">
+                            <span class="check-icon">${validation.passed ? '✅' : '❌'}</span>
+                            <span>结构校验：${validation.passed ? '通过' : '未通过'}</span>
+                            ${validation.score !== undefined ? `<span class="check-score">得分: ${validation.score}</span>` : ''}
+                        </div>
+                        <div class="check-item ${compliance.passed ? 'check-pass' : 'check-fail'}">
+                            <span class="check-icon">${compliance.passed ? '✅' : '❌'}</span>
+                            <span>合规检查：${compliance.passed ? '通过' : '未通过'}</span>
+                            ${compliance.summary?.total_violations ? `<span class="check-score">违规: ${compliance.summary.total_violations}</span>` : ''}
+                        </div>
+                    </div>
+                    ` : `
+                    <div class="result-error">
+                        ❌ 生成失败：${result.error || '未知错误'}
+                    </div>
+                    `}
+                </div>
+            `;
+        }
+        
+        elements.resultsContainer.innerHTML = html;
+    }
+
+    // 复制脚本
+    window.copyScript = function(title) {
+        const card = document.querySelector(`.result-card[data-version="${title}"]`);
+        const scriptContent = card?.querySelector('.script-content')?.textContent;
+        
+        if (scriptContent) {
+            navigator.clipboard.writeText(scriptContent).then(() => {
+                showToast('已复制到剪贴板', 'success');
+            });
+        }
+    };
+
+    // 重新生成单个版本
+    window.regenerateVersion = function(title) {
+        if (!confirm('确定要重新生成这个版本吗？')) return;
+        
+        const card = document.querySelector(`.result-card[data-version="${title}"]`);
+        if (!card) return;
+        
+        // 获取版本信息
+        const versionData = state.selectedVersions.find(v => encodeURIComponent(v.title) === title);
+        if (!versionData) {
+            showToast('未找到版本信息', 'error');
+            return;
+        }
+        
+        const activityKey = document.getElementById('activity-key')?.value || '日常';
+        
+        // 显示加载状态
+        card.querySelector('.result-script').innerHTML = '<div class="loading"></div> 正在重新生成...';
+        
+        fetch('/api/generate-single-script', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                product_id: state.productId,
+                version: versionData,
+                activity_key: activityKey,
+                original_script: state.originalScript
+            })
+        })
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                // 轮询新任务状态
+                pollSingleTask(data.data.task_id, title);
+            } else {
+                showToast(data.error || '重新生成失败', 'error');
+            }
+        })
+        .catch(err => {
+            showToast('请求失败: ' + err.message, 'error');
+        });
+    };
+
+    // 轮询单个任务状态
+    function pollSingleTask(taskId, versionKey) {
+        const poll = () => {
+            fetch(`/api/task/${taskId}`)
+                .then(r => r.json())
+                .then(data => {
+                    if (data.success) {
+                        const task = data.data;
+                        
+                        if (task.status === 'completed') {
+                            // 获取结果并更新卡片
+                            fetch(`/api/task/${taskId}/results`)
+                                .then(r => r.json())
+                                .then(result => {
+                                    if (result.success && result.data.results) {
+                                        const newResult = Object.values(result.data.results)[0];
+                                        updateResultCard(versionKey, newResult);
+                                        showToast('重新生成完成！', 'success');
+                                    }
+                                });
+                        } else if (task.status === 'failed') {
+                            showToast('重新生成失败: ' + task.error, 'error');
+                        } else {
+                            setTimeout(poll, 2000);
+                        }
+                    }
+                })
+                .catch(() => setTimeout(poll, 3000));
+        };
+        poll();
+    }
+
+    // 更新结果卡片
+    function updateResultCard(versionKey, result) {
+        const card = document.querySelector(`.result-card[data-version="${versionKey}"]`);
+        if (!card) return;
+        
+        const validation = result.validation || {};
+        const compliance = result.compliance || {};
+        
+        if (result.status === 'success') {
+            card.querySelector('.script-content').innerHTML = result.script.replace(/\n/g, '<br>');
+            
+            const checksDiv = card.querySelector('.result-checks');
+            if (checksDiv) {
+                checksDiv.innerHTML = `
+                    <div class="check-item ${validation.passed ? 'check-pass' : 'check-fail'}">
+                        <span class="check-icon">${validation.passed ? '✅' : '❌'}</span>
+                        <span>结构校验：${validation.passed ? '通过' : '未通过'}</span>
+                        ${validation.score !== undefined ? `<span class="check-score">得分: ${validation.score}</span>` : ''}
+                    </div>
+                    <div class="check-item ${compliance.passed ? 'check-pass' : 'check-fail'}">
+                        <span class="check-icon">${compliance.passed ? '✅' : '❌'}</span>
+                        <span>合规检查：${compliance.passed ? '通过' : '未通过'}</span>
+                        ${compliance.summary?.total_violations ? `<span class="check-score">违规: ${compliance.summary.total_violations}</span>` : ''}
+                    </div>
+                `;
+            }
+        }
+    }
+
+    // 评分钩子
+    window.rateHook = function(versionKey, feedback) {
+        const card = document.querySelector(`.result-card[data-version="${versionKey}"]`);
+        if (!card) return;
+        
+        const versionData = state.selectedVersions.find(v => encodeURIComponent(v.title) === versionKey);
+        if (!versionData) return;
+        
+        fetch('/api/hooks/rate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                product_id: state.productId,
+                hook: versionData.hook,
+                feedback: feedback,
+                audience: versionData.audience,
+                scene: versionData.scene,
+                emotion: versionData.emotion
+            })
+        })
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                // 更新按钮状态
+                const btn = feedback === 2 ? card.querySelector('.like-btn') : card.querySelector('.dislike-btn');
+                if (btn) {
+                    btn.classList.add('active');
+                    setTimeout(() => btn.classList.remove('active'), 500);
+                }
+                showToast(feedback === 2 ? '👍 感谢你的反馈！' : '👎 已记录你的反馈', 'success');
+            } else {
+                showToast(data.error || '评分失败', 'error');
+            }
+        })
+        .catch(err => {
+            showToast('评分请求失败', 'error');
+        });
+    };
+
+    // 下载全部
+    elements.btnDownloadAll.addEventListener('click', function() {
+        if (state.runId) {
+            window.location.href = `/api/download/${state.runId}`;
+        }
+    });
+
+    // 新建生成
+    elements.btnNewGeneration.addEventListener('click', function() {
+        location.href = '/generate';
+    });
+
+    // Toast 通知
+    function showToast(message, type = 'info') {
+        const toast = document.createElement('div');
+        toast.className = `toast toast-${type}`;
+        toast.innerHTML = message;
+        document.getElementById('toast-container').appendChild(toast);
+        
+        setTimeout(() => {
+            toast.classList.add('show');
+        }, 10);
+        
+        setTimeout(() => {
+            toast.classList.remove('show');
+            setTimeout(() => toast.remove(), 300);
+        }, 3000);
+    }
+});
+</script>
+{% endblock %}

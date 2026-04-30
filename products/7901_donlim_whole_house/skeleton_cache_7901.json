@@ -1,0 +1,80 @@
+{
+  "total_paragraphs": 3,
+  "modules": [
+    {
+      "index": 1,
+      "type": "narrative",
+      "raw_text": "除湿机最怕回南梅雨来回折腾，现在不用管了，设定好湿度，自动工作，达标就停，回潮再开，开开停停更省电，倒水也省了，接根水管直通地漏，一滴水不用你动手倒，没地漏可以专用水泵，抽水直达5米高，彻底解放双手！",
+      "key_elements": {
+        "has_time_comparison": false,
+        "has_pain_point": false,
+        "has_product_info": false,
+        "has_promotion": false,
+        "has_cta": false,
+        "style": "口语化"
+      },
+      "must_preserve": "除湿机最怕回南梅雨来回折腾，现在不用管了，设定好湿度，自动工作，达标就停，回潮再开，开开停停更省电，倒水也省了，接根水管直通地漏，一滴水不用你动手倒，没地漏可以专用水泵，抽水直达5米高，彻底解放双手！",
+      "can_replace": [
+        "人群",
+        "场景",
+        "情绪词"
+      ],
+      "suggested_modifications": {
+        "audience_adaptable": true,
+        "scene_adaptable": true,
+        "emotion_adjustable": "minor"
+      }
+    },
+    {
+      "index": 2,
+      "type": "pain_point",
+      "raw_text": "还能帮你干衣服，一键切换干衣模式，吹出温和循环风，像自然晾干一样不伤面料，雨天再也不怕衣服晾不干！",
+      "key_elements": {
+        "has_time_comparison": false,
+        "has_pain_point": true,
+        "has_product_info": false,
+        "has_promotion": false,
+        "has_cta": false,
+        "style": "口语化"
+      },
+      "must_preserve": "还能帮你干衣服，一键切换干衣模式，吹出温和循环风，像自然晾干一样不伤面料，雨天再也不怕衣服晾不干！",
+      "can_replace": [
+        "人群",
+        "场景",
+        "情绪词"
+      ],
+      "suggested_modifications": {
+        "audience_adaptable": true,
+        "scene_adaptable": true,
+        "emotion_adjustable": "minor"
+      }
+    },
+    {
+      "index": 3,
+      "type": "promotion",
+      "raw_text": "隔夜专研除湿机30为回馈新老客户，正在直播间放限时优惠，赶紧来！",
+      "key_elements": {
+        "has_time_comparison": false,
+        "has_pain_point": false,
+        "has_product_info": false,
+        "has_promotion": true,
+        "has_cta": true,
+        "style": "口语化"
+      },
+      "must_preserve": "隔夜专研除湿机30为回馈新老客户，正在直播间放限时优惠，赶紧来！",
+      "can_replace": [
+        "人群",
+        "场景",
+        "情绪词"
+      ],
+      "suggested_modifications": {
+        "audience_adaptable": true,
+        "scene_adaptable": true,
+        "emotion_adjustable": "minor"
+      }
+    }
+  ],
+  "overall_structure": "线性叙事结构",
+  "writing_style": "口语化、接地气",
+  "promotion_pattern": "简洁自然的促销表达"
+}

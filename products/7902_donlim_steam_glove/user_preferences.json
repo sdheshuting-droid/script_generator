@@ -1,0 +1,21 @@
+{
+  "top_audiences": [
+    "租房党"
+  ],
+  "top_scenes": [
+    "宿舍清洁"
+  ],
+  "top_emotions": [
+    "崩溃"
+  ],
+  "top_hooks": [
+    {
+      "hook": "我赌你不知道蒸汽清洁机有这些猫腻",
+      "audience": "租房党",
+      "scene": "宿舍清洁",
+      "emotion": "崩溃"
+    }
+  ],
+  "total_generations": 1,
+  "last_updated": "2026-04-29 19:01:22"
+}

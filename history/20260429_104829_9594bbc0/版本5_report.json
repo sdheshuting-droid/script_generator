@@ -1,0 +1,118 @@
+{
+  "version": {
+    "audience": "资深中产",
+    "emotion": "轻奢",
+    "hook": "住300平江景大平层，我从来不会请3个家政上门搞卫生",
+    "scene": "全屋深度大扫除：大平层 / 别墅全屋清洁",
+    "title": "版本5｜轻奢+资深中产+大平层/别墅全屋清洁",
+    "isCustom": false
+  },
+  "validation": {
+    "passed": false,
+    "score": 60,
+    "issues": [
+      {
+        "type": "key_sentences",
+        "severity": "error",
+        "message": "关键句式检查: 保留1/3，丢失2个",
+        "detail": {
+          "passed": false,
+          "total_checked": 3,
+          "preserved_count": 1,
+          "missing_count": 2,
+          "missing_sentences": [
+            "除湿机最怕回南梅雨来",
+            "隔夜专研除湿机30为"
+          ],
+          "message": "关键句式检查: 保留1/3，丢失2个"
+        }
+      }
+    ],
+    "warnings": [
+      {
+        "type": "product_info",
+        "severity": "warning",
+        "message": "产品信息检查: 可能缺少产品指代",
+        "detail": {
+          "passed": false,
+          "has_product_reference": false,
+          "message": "产品信息检查: 可能缺少产品指代"
+        }
+      }
+    ],
+    "checks": {
+      "paragraph_count": {
+        "passed": true,
+        "original_count": 3,
+        "generated_count": 4,
+        "acceptable_range": "2-3",
+        "message": "段落数量检查: 原始3段，生成约4段"
+      },
+      "key_sentences": {
+        "passed": false,
+        "total_checked": 3,
+        "preserved_count": 1,
+        "missing_count": 2,
+        "missing_sentences": [
+          "除湿机最怕回南梅雨来",
+          "隔夜专研除湿机30为"
+        ],
+        "message": "关键句式检查: 保留1/3，丢失2个"
+      },
+      "paragraph_order": {
+        "passed": true,
+        "first_type": "narrative",
+        "last_type": "promotion",
+        "issues": [],
+        "message": "段落顺序检查: 正常"
+      },
+      "hook_position": {
+        "passed": true,
+        "has_time_reference": false,
+        "has_question": false,
+        "has_exclamation": true,
+        "hook_features_count": 1,
+        "message": "钩子位置检查: 有钩子特征"
+      },
+      "cta_completeness": {
+        "passed": true,
+        "found_cta_count": 5,
+        "found_ctas": [
+          "点击",
+          "赶紧",
+          "喜欢",
+          "进",
+          "拍"
+        ],
+        "message": "CTA完整性检查: 发现5个CTA关键词"
+      },
+      "product_info": {
+        "passed": false,
+        "has_product_reference": false,
+        "message": "产品信息检查: 可能缺少产品指代"
+      }
+    }
+  },
+  "compliance": {
+    "passed": true,
+    "violations": [],
+    "summary": {
+      "total_violations": 0,
+      "categories": {}
+    }
+  },
+  "hook_score": {
+    "hook": "住300平江景大平层，我从来不会请3个家政上门搞卫生",
+    "audience": "资深中产",
+    "scene": "全屋深度大扫除：大平层 / 别墅全屋清洁",
+    "emotion": "轻奢",
+    "scores": {
+      "impact": 5,
+      "audience_match": 5,
+      "scene_match": 5
+    },
+    "total_score": 5.0,
+    "feedback": "评分失败，使用默认分数",
+    "timestamp": "2026-04-29 10:48:27"
+  }
+}

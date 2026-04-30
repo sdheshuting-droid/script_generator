@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}{{ summary.product_name }} - 记录详情{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <div class="flex flex-between flex-center">
+            <div>
+                <h1>📋 {{ summary.product_name }}</h1>
+                <p class="page-desc">
+                    生成时间：{{ summary.timestamp[:19] }} | 
+                    版本数：{{ summary.total_versions }} |
+                    成功：{{ summary.successful }} / 失败：{{ summary.failed }}
+                </p>
+            </div>
+            <div class="flex gap-1">
+                <a href="/api/download/{{ summary.run_id }}" class="btn btn-primary">📥 下载MD</a>
+                <a href="/history" class="btn btn-secondary">← 返回列表</a>
+                <button class="btn btn-danger" onclick="deleteHistory('{{ summary.run_id }}')">🗑️ 删除</button>
+            </div>
+        </div>
+    </div>
+
+    {% for version in versions %}
+    <div class="card result-card">
+        <div class="result-header">
+            <h3 class="result-title">{{ version.title }}</h3>
+            <div class="result-actions">
+                {% if version.script %}
+                <button class="btn btn-secondary btn-sm" onclick="copyScript(this)">📋 复制脚本</button>
+                <span class="script-content" style="display:none">{{ version.script }}</span>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="result-meta">
+            <span class="tag tag-primary">👤 {{ version.version_info.audience or 'N/A' }}</span>
+            <span class="tag tag-primary">🎬 {{ version.version_info.scene or 'N/A' }}</span>
+            <span class="tag tag-primary">💭 {{ version.version_info.emotion or 'N/A' }}</span>
+        </div>
+        
+        <div class="result-hook">
+            <strong>🎣 钩子：</strong>{{ version.version_info.hook or 'N/A' }}
+        </div>
+        
+        {% if version.hook_score.total_score is defined %}
+        <div class="result-score">
+            <span class="score-label">钩子评分：</span>
+            <span class="score-value {% if version.hook_score.total_score >= 7 %}score-high{% else %}score-low{% endif %}">
+                {{ version.hook_score.total_score }}
+            </span>
+            {% if version.hook_score.feedback %}
+            <span class="score-feedback">{{ version.hook_score.feedback }}</span>
+            {% endif %}
+        </div>
+        {% endif %}
+        
+        {% if version.status == 'success' %}
+        <div class="result-script">
+            <h4>📜 脚本内容</h4>
+            <div class="script-content-display">{{ version.script.replace('\n', '<br>')|safe }}</div>
+        </div>
+        
+        <div class="result-checks">
+            <div class="check-item {{ 'check-pass' if version.validation.passed else 'check-fail' }}">
+                <span class="check-icon">{{ '✅' if version.validation.passed else '❌' }}</span>
+                <span>结构校验：{{ '通过' if version.validation.passed else '未通过' }}</span>
+                {% if version.validation.score is defined %}
+                <span class="check-score">得分: {{ version.validation.score }}</span>
+                {% endif %}
+            </div>
+            <div class="check-item {{ 'check-pass' if version.compliance.passed else 'check-fail' }}">
+                <span class="check-icon">{{ '✅' if version.compliance.passed else '❌' }}</span>
+                <span>合规检查：{{ '通过' if version.compliance.passed else '未通过' }}</span>
+                {% if version.compliance.summary and version.compliance.summary.total_violations > 0 %}
+                <span class="check-score">违规: {{ version.compliance.summary.total_violations }}</span>
+                {% endif %}
+            </div>
+        </div>
+        {% else %}
+        <div class="result-error">
+            ❌ 生成失败：{{ version.error or '未知错误' }}
+        </div>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function copyScript(btn) {
+    const content = btn.nextElementSibling.textContent;
+    navigator.clipboard.writeText(content).then(() => {
+        showToast('已复制到剪贴板', 'success');
+    });
+}
+
+function deleteHistory(runId) {
+    if (!confirm('确定要删除这条记录吗？此操作不可恢复。')) {
+        return;
+    }
+    
+    fetch(`/api/history/${runId}`, {
+        method: 'DELETE'
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.success) {
+            window.location.href = '/history';
+        } else {
+            showToast(data.error || '删除失败', 'error');
+        }
+    })
+    .catch(err => {
+        showToast('删除失败: ' + err.message, 'error');
+    });
+}
+
+function showToast(message, type = 'info') {
+    const toast = document.createElement('div');
+    toast.className = `toast toast-${type}`;
+    toast.textContent = message;
+    document.body.appendChild(toast);
+    
+    setTimeout(() => toast.classList.add('show'), 10);
+    
+    setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 300);
+    }, 3000);
+}
+</script>
+{% endblock %}

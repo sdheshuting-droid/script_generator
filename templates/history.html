@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}历史记录 - 短视频脚本生成器{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1>📚 历史记录</h1>
+        <p class="page-desc">查看和管理之前生成的脚本记录</p>
+    </div>
+
+    {% if history_list %}
+    <div class="history-list">
+        {% for record in history_list %}
+        <div class="history-card" id="history-{{ record.run_id }}">
+            <div class="history-header">
+                <div class="history-product">
+                    <span class="product-icon">🏠</span>
+                    <span class="product-name">{{ record.product_name }}</span>
+                </div>
+                <div class="history-actions">
+                    <a href="/history/{{ record.run_id }}" class="btn btn-primary btn-sm">查看详情</a>
+                    <a href="/api/download/{{ record.run_id }}" class="btn btn-secondary btn-sm">下载</a>
+                    <button class="btn btn-danger btn-sm" onclick="deleteHistory('{{ record.run_id }}')">删除</button>
+                </div>
+            </div>
+            
+            <div class="history-meta">
+                <span class="history-time">🕐 {{ record.timestamp[:19] }}</span>
+                <span class="history-count">📝 {{ record.total_versions }} 个版本</span>
+            </div>
+            
+            <div class="history-stats">
+                <div class="stat-item stat-success">
+                    <span class="stat-number">{{ record.successful }}</span>
+                    <span class="stat-label">成功</span>
+                </div>
+                <div class="stat-item stat-fail">
+                    <span class="stat-number">{{ record.failed }}</span>
+                    <span class="stat-label">失败</span>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-icon">📭</div>
+        <h3>暂无历史记录</h3>
+        <p>开始生成脚本后，这里会显示历史记录</p>
+        <a href="/generate" class="btn btn-primary mt-3">开始生成</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function deleteHistory(runId) {
+    if (!confirm('确定要删除这条记录吗？此操作不可恢复。')) {
+        return;
+    }
+    
+    fetch(`/api/history/${runId}`, {
+        method: 'DELETE'
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.success) {
+            document.getElementById(`history-${runId}`).remove();
+            showToast('删除成功', 'success');
+        } else {
+            showToast(data.error || '删除失败', 'error');
+        }
+    })
+    .catch(err => {
+        showToast('删除失败: ' + err.message, 'error');
+    });
+}
+
+function showToast(message, type = 'info') {
+    const toast = document.createElement('div');
+    toast.className = `toast toast-${type}`;
+    toast.textContent = message;
+    document.body.appendChild(toast);
+    
+    setTimeout(() => toast.classList.add('show'), 10);
+    
+    setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 300);
+    }, 3000);
+}
+</script>
+{% endblock %}

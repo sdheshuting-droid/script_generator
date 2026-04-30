@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}首页 - 短视频脚本生成器{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- 欢迎区域 -->
+    <div class="hero-section">
+        <h1 class="hero-title">🎬 短视频脚本生成器</h1>
+        <p class="hero-subtitle">基于AI大模型，快速生成多样化的短视频带货脚本</p>
+        <div class="hero-actions">
+            <a href="/generate" class="btn btn-primary btn-lg">
+                🚀 开始生成脚本
+            </a>
+        </div>
+    </div>
+
+    <!-- 产品列表 -->
+    <div class="section">
+        <h2 class="section-title">📦 选择产品</h2>
+        <div class="grid grid-3">
+            {% for product in products %}
+            <div class="product-card" onclick="location.href='/generate/{{ product.id }}'">
+                <div class="product-icon">🏠</div>
+                <h3 class="product-name">{{ product.name }}</h3>
+                <p class="product-desc">{{ product.description }}</p>
+                <div class="product-tags">
+                    {% for audience in product.audiences %}
+                    <span class="tag tag-primary">{{ audience }}</span>
+                    {% endfor %}
+                </div>
+                <a href="/generate/{{ product.id }}" class="btn btn-primary mt-2">选择此产品</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- 最近历史 -->
+    {% if recent_history %}
+    <div class="section">
+        <h2 class="section-title">📚 最近生成记录</h2>
+        <div class="history-list">
+            {% for record in recent_history %}
+            <div class="history-item">
+                <div class="history-info">
+                    <span class="history-product">{{ record.product_name }}</span>
+                    <span class="history-time">{{ record.timestamp[:19] }}</span>
+                </div>
+                <div class="history-stats">
+                    <span class="tag tag-success">{{ record.successful }} 成功</span>
+                    {% if record.failed > 0 %}
+                    <span class="tag tag-warning">{{ record.failed }} 失败</span>
+                    {% endif %}
+                </div>
+                <a href="/history/{{ record.run_id }}" class="btn btn-secondary btn-sm">查看详情</a>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-3">
+            <a href="/history" class="btn btn-secondary">查看全部历史</a>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- 使用说明 -->
+    <div class="section">
+        <h2 class="section-title">📖 使用流程</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>选择产品</h3>
+                    <p>从产品列表中选择需要生成脚本的产品</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>输入原始文案</h3>
+                    <p>粘贴原始文案或使用产品默认文案</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>生成版本方向</h3>
+                    <p>AI自动生成10个不同人群/场景/情绪组合</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>选择版本并生成</h3>
+                    <p>勾选想要的版本，点击生成脚本</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <h3>查看结果</h3>
+                    <p>查看生成的脚本、校验结果和评分</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

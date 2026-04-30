@@ -1,0 +1,240 @@
+{
+  "total_paragraphs": 10,
+  "modules": [
+    {
+      "index": 1,
+      "type": "hook",
+      "raw_text": "你敢说和我是同款吗？",
+      "key_elements": {
+        "has_time_comparison": false,
+        "has_pain_point": false,
+        "has_product_info": false,
+        "has_promotion": false,
+        "has_cta": false,
+        "style": "挑衅反问"
+      },
+      "must_preserve": "开篇反问是否为同款的钩子句式",
+      "can_replace": [
+        "对标产品品类",
+        "反问措辞细节"
+      ],
+      "suggested_modifications": {
+        "audience_adaptable": true,
+        "scene_adaptable": true,
+        "emotion_adjustable": "minor"
+      }
+    },
+    {
+      "index": 2,
+      "type": "pain_point",
+      "raw_text": "你的喷嘴一喷，蒸汽就油点子溅一身；用的时候得一直提着，洗个东西还要两个人操作",
+      "key_elements": {
+        "has_time_comparison": false,
+        "has_pain_point": true,
+        "has_product_info": false,
+        "has_promotion": false,
+        "has_cta": false,
+        "style": "吐槽"
+      },
+      "must_preserve": "「你的+竞品使用痛点」的表述句式",
+      "can_replace": [
+        "具体产品缺点",
+        "使用场景痛点"
+      ],
+      "suggested_modifications": {
+        "audience_adaptable": true,
+        "scene_adaptable": true,
+        "emotion_adjustable": "minor"
+      }
+    },
+    {
+      "index": 3,
+      "type": "feature_demo",
+      "raw_text": "我们蒸汽手套边蒸边擦，一百四十度蒸汽瓦解顽固污渍",
+      "key_elements": {
+        "has_time_comparison": false,
+        "has_pain_point": false,
+        "has_product_info": true,
+        "has_promotion": false,
+        "has_cta": false,
+        "style": "自信肯定"
+      },
+      "must_preserve": "「我们+产品对应优势功能」的对比表述句式",
+      "can_replace": [
+        "产品品类",
+        "功能参数",
+        "解决的核心问题"
+      ],
+      "suggested_modifications": {
+        "audience_adaptable": true,
+        "scene_adaptable": true,
+        "emotion_adjustable": "minor"
+      }
+    },
+    {
+      "index": 4,
+      "type": "pain_point",
+      "raw_text": "你的还要一直按按钮，蒸汽断断续续不说，清完厨房手都酸了",
+      "key_elements": {
+        "has_time_comparison": false,
+        "has_pain_point": true,
+        "has_product_info": false,
+        "has_promotion": false,
+        "has_cta": false,
+        "style": "吐槽"
+      },
+      "must_preserve": "「你的+操作类使用痛点」的表述句式",
+      "can_replace": [
+        "操作痛点内容",
+        "使用场景"
+      ],
+      "suggested_modifications": {
+        "audience_adaptable": true,
+        "scene_adaptable": true,
+        "emotion_adjustable": "minor"
+      }
+    },
+    {
+      "index": 5,
+      "type": "feature_demo",
+      "raw_text": "我们一键启动，至高140度蒸汽和300kpa蒸汽压力",
+      "key_elements": {
+        "has_time_comparison": false,
+        "has_pain_point": false,
+        "has_product_info": true,
+        "has_promotion": false,
+        "has_cta": false,
+        "style": "自信肯定"
+      },
+      "must_preserve": "「我们+对应操作痛点的功能+参数」的表述句式",
+      "can_replace": [
+        "功能名称",
+        "参数数值"
+      ],
+      "suggested_modifications": {
+        "audience_adaptable": true,
+        "scene_adaptable": true,
+        "emotion_adjustable": "minor"
+      }
+    },
+    {
+      "index": 6,
+      "type": "comparison",
+      "raw_text": "我们水箱都是一升的，而你的洗个灶台就要去接个水",
+      "key_elements": {
+        "has_time_comparison": false,
+        "has_pain_point": true,
+        "has_product_info": true,
+        "has_promotion": false,
+        "has_cta": false,
+        "style": "对比吐槽"
+      },
+      "must_preserve": "「我们+我方配置参数，而你的+对应竞品痛点」的对比句式",
+      "can_replace": [
+        "配置参数",
+        "竞品痛点内容",
+        "使用场景"
+      ],
+      "suggested_modifications": {
+        "audience_adaptable": true,
+        "scene_adaptable": true,
+        "emotion_adjustable": "minor"
+      }
+    },
+    {
+      "index": 7,
+      "type": "feature_demo",
+      "raw_text": "重点来了，难洗油污还可以用一次性棉柔巾，不用洗抹布，用完就丢",
+      "key_elements": {
+        "has_time_comparison": false,
+        "has_pain_point": true,
+        "has_product_info": true,
+        "has_promotion": false,
+        "has_cta": false,
+        "style": "强调惊喜"
+      },
+      "must_preserve": "「重点来了+差异化核心功能+解决的痛点」的表述句式",
+      "can_replace": [
+        "核心功能点",
+        "对应痛点"
+      ],
+      "suggested_modifications": {
+        "audience_adaptable": true,
+        "scene_adaptable": true,
+        "emotion_adjustable": "minor"
+      }
+    },
+    {
+      "index": 8,
+      "type": "comparison",
+      "raw_text": "这个细节你们给客户考虑过吗",
+      "key_elements": {
+        "has_time_comparison": false,
+        "has_pain_point": true,
+        "has_product_info": false,
+        "has_promotion": false,
+        "has_cta": false,
+        "style": "质问挑衅"
+      },
+      "must_preserve": "反问竞品是否考虑用户细节的句式",
+      "can_replace": [
+        "具体细节点描述"
+      ],
+      "suggested_modifications": {
+        "audience_adaptable": true,
+        "scene_adaptable": true,
+        "emotion_adjustable": "minor"
+      }
+    },
+    {
+      "index": 9,
+      "type": "feature_demo",
+      "raw_text": "我们的还有配套的，7个刷头、灶台缝隙、墙面、宝宝爬爬垫都能用",
+      "key_elements": {
+        "has_time_comparison": false,
+        "has_pain_point": false,
+        "has_product_info": true,
+        "has_promotion": false,
+        "has_cta": false,
+        "style": "肯定实用"
+      },
+      "must_preserve": "「我们还有配套配件+多场景适配」的表述句式",
+      "can_replace": [
+        "配件数量/类型",
+        "适用场景列表"
+      ],
+      "suggested_modifications": {
+        "audience_adaptable": true,
+        "scene_adaptable": true,
+        "emotion_adjustable": "minor"
+      }
+    },
+    {
+      "index": 10,
+      "type": "promotion|cta",
+      "raw_text": "直播间还要立减300包邮到家！你还敢说和我是同款吗？",
+      "key_elements": {
+        "has_time_comparison": false,
+        "has_pain_point": false,
+        "has_product_info": false,
+        "has_promotion": true,
+        "has_cta": true,
+        "style": "紧迫反问"
+      },
+      "must_preserve": "「优惠信息+首尾呼应的同款反问收尾」的句式",
+      "can_replace": [
+        "优惠力度",
+        "购买渠道",
+        "福利内容"
+      ],
+      "suggested_modifications": {
+        "audience_adaptable": true,
+        "scene_adaptable": true,
+        "emotion_adjustable": "major"
+      }
+    }
+  ],
+  "overall_structure": "开篇反问钩子引入→多次采用「竞品痛点+我方产品优势」的正反交替对比结构依次输出核心功能→强调差异化细节亮点→输出多场景适配优势→最后放出促销福利+首尾呼应的反问CTA收尾",
+  "writing_style": "采用第二人称对话式表达，以「竞品痛点vs我方优势」的交替拉踩为核心逻辑，语气直白有冲突感，口语化强，痛点精准戳中用户使用槽点，功能卖点对应清晰，符合短视频快节奏传播特性",
+  "promotion_pattern": "先完成所有产品功能亮点、差异化优势的输出，充分建立用户价值感知后，在结尾直接放出专属优惠福利+包邮权益，搭配首尾呼应的反问号召，引导用户立刻进入直播间下单转化"
+}

@@ -1,0 +1,105 @@
+{
+  "version": {
+    "audience": "精致妈妈",
+    "emotion": "科普",
+    "hook": "几万块买的进口布艺沙发脏了就扔？99%的宝妈都不知道这个清洁妙招！",
+    "scene": "布艺软装深度清洁：高端进口布艺沙发、羊毛地毯、床垫、窗帘免拆洗的污渍清洁与高温除菌除螨，贵重面料养护清洁",
+    "title": "版本3｜科普+精致妈妈+布艺软装深度清洁",
+    "isCustom": false
+  },
+  "validation": {
+    "passed": false,
+    "score": 65,
+    "issues": [
+      {
+        "type": "key_sentences",
+        "severity": "error",
+        "message": "关键句式检查: 保留1/3，丢失2个",
+        "detail": {
+          "passed": false,
+          "total_checked": 3,
+          "preserved_count": 1,
+          "missing_count": 2,
+          "missing_sentences": [
+            "除湿机最怕回南梅雨来",
+            "隔夜专研除湿机30为"
+          ],
+          "message": "关键句式检查: 保留1/3，丢失2个"
+        }
+      }
+    ],
+    "warnings": [],
+    "checks": {
+      "paragraph_count": {
+        "passed": true,
+        "original_count": 3,
+        "generated_count": 4,
+        "acceptable_range": "2-3",
+        "message": "段落数量检查: 原始3段，生成约4段"
+      },
+      "key_sentences": {
+        "passed": false,
+        "total_checked": 3,
+        "preserved_count": 1,
+        "missing_count": 2,
+        "missing_sentences": [
+          "除湿机最怕回南梅雨来",
+          "隔夜专研除湿机30为"
+        ],
+        "message": "关键句式检查: 保留1/3，丢失2个"
+      },
+      "paragraph_order": {
+        "passed": true,
+        "first_type": "narrative",
+        "last_type": "promotion",
+        "issues": [],
+        "message": "段落顺序检查: 正常"
+      },
+      "hook_position": {
+        "passed": true,
+        "has_time_reference": false,
+        "has_question": true,
+        "has_exclamation": true,
+        "hook_features_count": 2,
+        "message": "钩子位置检查: 有钩子特征"
+      },
+      "cta_completeness": {
+        "passed": true,
+        "found_cta_count": 3,
+        "found_ctas": [
+          "点击",
+          "赶紧",
+          "进"
+        ],
+        "message": "CTA完整性检查: 发现3个CTA关键词"
+      },
+      "product_info": {
+        "passed": true,
+        "has_product_reference": true,
+        "message": "产品信息检查: 正常"
+      }
+    }
+  },
+  "compliance": {
+    "passed": true,
+    "violations": [],
+    "summary": {
+      "total_violations": 0,
+      "categories": {}
+    }
+  },
+  "hook_score": {
+    "hook": "几万块买的进口布艺沙发脏了就扔？99%的宝妈都不知道这个清洁妙招！",
+    "audience": "精致妈妈",
+    "scene": "布艺软装深度清洁：高端进口布艺沙发、羊毛地毯、床垫、窗帘免拆洗的污渍清洁与高温除菌除螨，贵重面料养护清洁",
+    "emotion": "科普",
+    "scores": {
+      "impact": 5,
+      "audience_match": 5,
+      "scene_match": 5
+    },
+    "total_score": 5.0,
+    "feedback": "评分失败，使用默认分数",
+    "timestamp": "2026-04-29 10:47:45"
+  }
+}

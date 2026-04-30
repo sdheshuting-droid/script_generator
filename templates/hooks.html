@@ -1,0 +1,501 @@
+{% extends "base.html" %}
+
+{% block title %}钩子库 - 短视频脚本生成器{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hooks-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+    }
+    
+    .product-filter {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+    }
+    
+    .hooks-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .stat-card {
+        background: white;
+        border-radius: 12px;
+        padding: 1rem;
+        text-align: center;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    
+    .stat-card .stat-number {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #3182ce;
+    }
+    
+    .stat-card .stat-label {
+        color: #718096;
+        font-size: 0.9rem;
+    }
+    
+    .hooks-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .hook-card {
+        background: white;
+        border-radius: 12px;
+        padding: 1.25rem;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        transition: all 0.3s;
+    }
+    
+    .hook-card:hover {
+        box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    }
+    
+    .hook-card.high-score {
+        border-left: 4px solid #38a169;
+    }
+    
+    .hook-card.low-score {
+        border-left: 4px solid #e53e3e;
+        opacity: 0.8;
+    }
+    
+    .hook-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 0.75rem;
+    }
+    
+    .hook-content {
+        font-size: 1.1rem;
+        color: #1a365d;
+        font-weight: 500;
+        flex: 1;
+        margin-right: 1rem;
+    }
+    
+    .hook-score {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    .score-badge {
+        background: linear-gradient(135deg, #3182ce 0%, #2b6cb0 100%);
+        color: white;
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
+        font-weight: bold;
+        font-size: 1rem;
+    }
+    
+    .score-badge.high {
+        background: linear-gradient(135deg, #38a169 0%, #2f855a 100%);
+    }
+    
+    .score-badge.low {
+        background: linear-gradient(135deg, #e53e3e 0%, #c53030 100%);
+    }
+    
+    .hook-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 0.75rem;
+    }
+    
+    .hook-feedback {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid #e2e8f0;
+    }
+    
+    .feedback-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.5rem 1rem;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-size: 0.9rem;
+    }
+    
+    .like-btn {
+        background: #c6f6d5;
+        color: #2f855a;
+    }
+    
+    .like-btn:hover {
+        background: #9ae6b4;
+    }
+    
+    .dislike-btn {
+        background: #fed7d7;
+        color: #c53030;
+    }
+    
+    .dislike-btn:hover {
+        background: #feb2b2;
+    }
+    
+    .hook-actions {
+        margin-left: auto;
+    }
+    
+    .delete-btn {
+        background: transparent;
+        color: #a0aec0;
+        border: 1px solid #e2e8f0;
+        padding: 0.5rem 0.75rem;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    
+    .delete-btn:hover {
+        background: #fed7d7;
+        color: #c53030;
+        border-color: #feb2b2;
+    }
+    
+    .add-hook-form {
+        background: white;
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    
+    .add-hook-form h3 {
+        margin-bottom: 1rem;
+        color: #1a365d;
+    }
+    
+    .empty-state {
+        text-align: center;
+        padding: 3rem;
+        color: #718096;
+    }
+    
+    .empty-state .empty-icon {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+    }
+    
+    .filter-tabs {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .filter-tab {
+        padding: 0.5rem 1rem;
+        border: none;
+        background: #e2e8f0;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    
+    .filter-tab.active {
+        background: #3182ce;
+        color: white;
+    }
+    
+    .filter-tab:hover:not(.active) {
+        background: #cbd5e0;
+    }
+    
+    .dimensions {
+        display: flex;
+        gap: 1rem;
+        margin-top: 0.5rem;
+    }
+    
+    .dimension {
+        font-size: 0.85rem;
+        color: #718096;
+    }
+    
+    .dimension span {
+        font-weight: 500;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="hooks-header">
+        <h1 class="section-title">📚 钩子库管理</h1>
+        <div class="product-filter">
+            <select class="form-select" id="product-filter" style="width: auto;">
+                <option value="">全部产品</option>
+                {% for product in products %}
+                <option value="{{ product.id }}" {% if selected_product and selected_product.id == product.id %}selected{% endif %}>
+                    {{ product.name }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+    
+    {% if selected_product %}
+    <!-- 统计卡片 -->
+    <div class="hooks-stats">
+        <div class="stat-card">
+            <div class="stat-number" id="total-hooks">{{ hooks_library|length }}</div>
+            <div class="stat-label">钩子总数</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" id="high-score-count">{{ hooks_library|selectattr('total_score', 'ge', 8)|list|length }}</div>
+            <div class="stat-label">高分钩子 (≥8分)</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" id="total-likes">{{ hooks_library|sum(attribute='user_likes') }}</div>
+            <div class="stat-label">总点赞</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" id="total-dislikes">{{ hooks_library|sum(attribute='user_dislikes') }}</div>
+            <div class="stat-label">总踩</div>
+        </div>
+    </div>
+    
+    <!-- 添加钩子表单 -->
+    <div class="add-hook-form">
+        <h3>➕ 添加新钩子</h3>
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label">钩子内容 <span class="required">*</span></label>
+                <input type="text" class="form-input" id="new-hook-content" placeholder="输入钩子内容">
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label">人群</label>
+                <input type="text" class="form-input" id="new-hook-audience" placeholder="如：精致妈妈">
+            </div>
+            <div class="form-group">
+                <label class="form-label">场景</label>
+                <input type="text" class="form-input" id="new-hook-scene" placeholder="如：厨房清洁">
+            </div>
+            <div class="form-group">
+                <label class="form-label">情绪</label>
+                <input type="text" class="form-input" id="new-hook-emotion" placeholder="如：焦虑">
+            </div>
+        </div>
+        <button class="btn btn-primary" id="btn-add-hook">添加钩子</button>
+    </div>
+    
+    <!-- 筛选标签 -->
+    <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="all">全部</button>
+        <button class="filter-tab" data-filter="high">高分 (≥8分)</button>
+        <button class="filter-tab" data-filter="medium">中等 (6-8分)</button>
+        <button class="filter-tab" data-filter="low">低分 (&lt;6分)</button>
+    </div>
+    
+    <!-- 钩子列表 -->
+    <div class="hooks-list" id="hooks-list">
+        {% if hooks_library|length == 0 %}
+        <div class="empty-state">
+            <div class="empty-icon">🎣</div>
+            <h3>暂无钩子</h3>
+            <p>钩子库为空，生成脚本后钩子会自动加入这里</p>
+        </div>
+        {% else %}
+        {% for hook in hooks_library %}
+        <div class="hook-card {{ 'high-score' if hook.total_score >= 8 else 'low-score' if hook.total_score < 6 else '' }}" 
+             data-score="{{ hook.total_score }}" data-hook="{{ hook.hook }}">
+            <div class="hook-header">
+                <div class="hook-content">{{ hook.hook }}</div>
+                <div class="hook-score">
+                    <span class="score-badge {{ 'high' if hook.total_score >= 8 else 'low' if hook.total_score < 6 else '' }}">
+                        {{ hook.total_score }}
+                    </span>
+                </div>
+            </div>
+            <div class="hook-meta">
+                {% if hook.audience %}
+                <span class="tag tag-primary">👤 {{ hook.audience }}</span>
+                {% endif %}
+                {% if hook.scene %}
+                <span class="tag tag-primary">🎬 {{ hook.scene }}</span>
+                {% endif %}
+                {% if hook.emotion %}
+                <span class="tag tag-primary">💭 {{ hook.emotion }}</span>
+                {% endif %}
+            </div>
+            <div class="dimensions">
+                <span class="dimension">冲击力: <span>{{ hook.scores.impact if hook.scores else 0 }}</span></span>
+                <span class="dimension">人群匹配: <span>{{ hook.scores.audience_match if hook.scores else 0 }}</span></span>
+                <span class="dimension">场景匹配: <span>{{ hook.scores.scene_match if hook.scores else 0 }}</span></span>
+            </div>
+            <div class="hook-feedback">
+                <span class="feedback-stat">👍 {{ hook.user_likes or 0 }}</span>
+                <span class="feedback-stat">👎 {{ hook.user_dislikes or 0 }}</span>
+                <span class="feedback-stat" style="color: #a0aec0;">⏱ {{ hook.timestamp or '' }}</span>
+                <div class="hook-actions">
+                    <button class="delete-btn" onclick="deleteHook('{{ hook.hook }}')">🗑 删除</button>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+        {% endif %}
+    </div>
+    {% else %}
+    <div class="card">
+        <div class="empty-state">
+            <div class="empty-icon">📦</div>
+            <h3>请先选择产品</h3>
+            <p>选择产品后可以查看和管理该产品的钩子库</p>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const productSelect = document.getElementById('product-filter');
+    const hooksList = document.getElementById('hooks-list');
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const btnAddHook = document.getElementById('btn-add-hook');
+    
+    // 产品切换
+    productSelect.addEventListener('change', function() {
+        const productId = this.value;
+        if (productId) {
+            window.location.href = '/hooks/' + productId;
+        } else {
+            window.location.href = '/hooks';
+        }
+    });
+    
+    // 筛选标签
+    filterTabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+            filterTabs.forEach(t => t.classList.remove('active'));
+            this.classList.add('active');
+            
+            const filter = this.dataset.filter;
+            const cards = hooksList.querySelectorAll('.hook-card');
+            
+            cards.forEach(card => {
+                const score = parseFloat(card.dataset.score);
+                let show = false;
+                
+                switch(filter) {
+                    case 'all':
+                        show = true;
+                        break;
+                    case 'high':
+                        show = score >= 8;
+                        break;
+                    case 'medium':
+                        show = score >= 6 && score < 8;
+                        break;
+                    case 'low':
+                        show = score < 6;
+                        break;
+                }
+                
+                card.style.display = show ? 'block' : 'none';
+            });
+        });
+    });
+    
+    // 添加钩子
+    btnAddHook.addEventListener('click', function() {
+        const productId = productSelect.value;
+        if (!productId) {
+            alert('请先选择产品');
+            return;
+        }
+        
+        const hook = document.getElementById('new-hook-content').value.trim();
+        const audience = document.getElementById('new-hook-audience').value.trim();
+        const scene = document.getElementById('new-hook-scene').value.trim();
+        const emotion = document.getElementById('new-hook-emotion').value.trim();
+        
+        if (!hook) {
+            alert('请输入钩子内容');
+            return;
+        }
+        
+        fetch('/api/hooks/add', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                product_id: productId,
+                hook: hook,
+                audience: audience,
+                scene: scene,
+                emotion: emotion
+            })
+        })
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                alert('钩子添加成功');
+                location.reload();
+            } else {
+                alert(data.error || '添加失败');
+            }
+        })
+        .catch(err => {
+            alert('请求失败: ' + err.message);
+        });
+    });
+});
+
+// 删除钩子
+function deleteHook(hook) {
+    if (!confirm('确定要删除这个钩子吗？')) return;
+    
+    const productId = document.getElementById('product-filter').value;
+    
+    fetch('/api/hooks/delete', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            product_id: productId,
+            hook: hook
+        })
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.success) {
+            // 移除卡片
+            const card = document.querySelector(`[data-hook="${CSS.escape(hook)}"]`);
+            if (card) {
+                card.style.opacity = '0';
+                card.style.transform = 'translateX(100%)';
+                setTimeout(() => card.remove(), 300);
+            }
+            alert('删除成功');
+        } else {
+            alert(data.error || '删除失败');
+        }
+    })
+    .catch(err => {
+        alert('请求失败: ' + err.message);
+    });
+}
+</script>
+{% endblock %}
